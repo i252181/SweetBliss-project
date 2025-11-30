@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Top Sellers - Sweet Bliss</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body { background: #fdeae7; font-family: Arial, sans-serif; }
+    header { background: linear-gradient(to right, #f79696, #f79696); padding: 30px 0; }
+    .logo-area { display:flex; align-items:center; gap:10px; }
+    .logo-area img { width:45px; height:45px; border-radius:8px; object-fit:cover; }
+    .brand { color:white; font-weight:bold; font-size:22px; line-height:20px; }
+    nav a { text-decoration:none; color:white; margin-left:15px; font-size:15px; font-weight:bold; }
+    nav a:hover, nav a.active-nav { text-decoration:underline; }
+    h1 { text-align:center; color:#d46a7c; margin-top:20px; font-size:34px; }
+    .card img { height:180px; object-fit:cover; border-top-left-radius:6px; border-top-right-radius:6px; }
+    .card-title { color:#d46a7c; font-weight:bold; }
+    .card-text { font-size:13px; color:#6a4f4f; }
+    .btn-add { background:#ff9966; color:white; border:none; border-radius:6px; width:100%; padding:8px; font-weight:bold; cursor:pointer; margin-top:8px; transition:opacity 0.3s; }
+    .btn-add:hover { opacity:0.9; }
+    footer.main-footer { text-align:center; padding:30px; font-size:14px; background:#f79696; color:white; margin-top:40px; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="logo-area">
+            <img src="https://i.pinimg.com/1200x/b0/dd/2b/b0dd2b068cc470a9c5c559ebe514e229.jpg" alt="Logo">
+            <div class="brand">Sweet Bliss</div>
+        </div>
+        <nav class="d-flex align-items-center">
+            <a href="home.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="topSellers.html" class="active-nav">Top Sellers</a>
+            <a href="cart.html" class="ms-3">Cart</a>
+        </nav>
+    </div>
+</header>
+
+<h1><b>Top Sellers</b></h1>
+
+<div class="container my-4">
+    <div class="row g-4">
+        <!-- Row 1 -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/fa/20/38/fa20383aaacc2f604331f35cec60dbfe.jpg" alt="Custom Cakes">
+                <div class="card-body">
+                    <h5 class="card-title">Custom Cakes</h5>
+                    <p class="card-text">Handcrafted cakes for every celebration.</p>
+                    <button class="btn-add" data-name="Custom Cakes" data-price="8">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/6d/d3/f4/6dd3f426534070096400f54cd7a8f731.jpg" alt="Cupcakes">
+                <div class="card-body">
+                    <h5 class="card-title">Cupcakes</h5>
+                    <p class="card-text">Delicious cupcakes in delightful flavors.</p>
+                    <button class="btn-add" data-name="Cupcakes" data-price="9">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/83/bf/5f/83bf5fc5f2470e8603d4fcff2517d0fe.jpg" alt="Macarons">
+                <div class="card-body">
+                    <h5 class="card-title">Macarons</h5>
+                    <p class="card-text">Fresh macarons in rainbow colors.</p>
+                    <button class="btn-add" data-name="Macarons" data-price="10">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/e9/16/06/e91606e6809805d2e1f95b7fb09d07f5.jpg" alt="Birthday Cakes">
+                <div class="card-body">
+                    <h5 class="card-title">Birthday Cakes</h5>
+                    <p class="card-text">Our best specialty cakes.</p>
+                    <button class="btn-add" data-name="Birthday Cakes" data-price="12">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/52/fc/4a/52fc4a7e56553e46273737f4122baf8c.jpg" alt="Chocolate Delights">
+                <div class="card-body">
+                    <h5 class="card-title">Chocolate Delights</h5>
+                    <p class="card-text">Rich, dark, and decadent treats.</p>
+                    <button class="btn-add" data-name="Chocolate Delights" data-price="15">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="https://i.pinimg.com/1200x/e1/9d/75/e19d753352c7a88cff365da2acbfa796.jpg" alt="Cookies & Treats">
+                <div class="card-body">
+                    <h5 class="card-title">Cookies & Treats</h5>
+                    <p class="card-text">Best cookies and sweet snacks.</p>
+                    <button class="btn-add" data-name="Cookies & Treats" data-price="7">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="main-footer">
+    Email: contact@sweetbliss.com | Phone: +123 456 789 | Address: Sweet Street, Dessert City <br>
+    Follow us on social media
+</footer>
+
+<script>
+    // Minimal JS to add items to cart in localStorage
+   document.querySelectorAll('.btn-add').forEach(button => {
+    button.addEventListener('click', function(){
+        const name = this.dataset.name;
+        const price = parseFloat(this.dataset.price);
+        const img = this.parentElement.parentElement.querySelector('img').src;
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        let item = cart.find(i => i.name === name);
+        if(item){
+            item.quantity += 1;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1,
+                image: img,
+                stock: 10
+            });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(name + " added to cart!");
+    });
+});
+
+</script>
+</body>
+</html>

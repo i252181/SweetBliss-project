@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - Sweet Bliss</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background:#fdeae7; font-family: Arial, sans-serif; }
+header { background:#f79696; padding:30px 0; }
+.logo-area { display:flex; align-items:center; gap:10px; }
+.logo-area img { width:45px; height:45px; border-radius:8px; }
+.brand { color:white; font-weight:bold; font-size:22px; }
+nav a { text-decoration:none; color:white; margin-left:15px; font-weight:bold; }
+h1 { text-align:center; color:#d46a7c; margin:20px 0; }
+.cart-item { background:white; padding:15px; margin-bottom:10px; border-radius:10px; display:flex; align-items:center; }
+.cart-item img { width:80px; height:80px; border-radius:8px; margin-right:15px; }
+.summary { background:#fff0f0; padding:15px; border-radius:10px; }
+.btn-checkout { background:#ff9966; color:white; border:none; padding:10px; border-radius:8px; font-weight:bold; width:100%; }
+footer { background:#f79696; color:white; text-align:center; padding:25px; margin-top:30px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container d-flex justify-content-between align-items-center">
+  <div class="logo-area">
+    <img src="https://i.pinimg.com/1200x/b0/dd/2b/b0dd2b068cc470a9c5c559ebe514e229.jpg">
+    <div class="brand">Sweet Bliss</div>
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="topsellers.html">Top Sellers</a>
+    <a href="cart.html" class="active-nav">Cart</a>
+  </nav>
+</div>
+</header>
+
+<h1>Your Cart</h1>
+
+<div class="container my-4">
+  <div id="cartItems"></div>
+
+  <div id="summaryBox" class="summary d-none">
+    <p>Subtotal: <span id="sub"></span></p>
+    <p><b>Total: <span id="total"></span></b></p>
+    <button class="btn-checkout mt-2" onclick="goToPayment()">Proceed to Payment</button>
+  </div>
+</div>
+
+<footer>
+Email: contact@sweetbliss.com | Sweet Street, Dessert City
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+const box = document.getElementById("cartItems");
+const summaryBox = document.getElementById("summaryBox");
+const sub = document.getElementById("sub");
+const total = document.getElementById("total");
+
+function renderCart(){
+  let subtotal = 0;
+
+  if(!cart.length){
+    box.innerHTML = `<div class="bg-white p-4 rounded text-center">Cart is empty</div>`;
+    summaryBox.classList.add("d-none");
+    return;
+  }
+
+  box.innerHTML = cart.map((item,i)=>{
+    let totalItem = item.price * item.quantity;
+    subtotal += totalItem;
+
+    return `
+      <div class="cart-item">
+        ${item.image ? `<img src="${item.image}">` : ''}
+        <div class="flex-grow-1">
+          <b>${item.name}</b><br>
+          $${item.price} x ${item.quantity}
+        </div>
+        <div>
+          <button onclick="changeQty(${i},1)">+</button>
+          <button onclick="changeQty(${i},-1)">-</button>
+          <button onclick="removeItem(${i})" class="text-danger">x</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  summaryBox.classList.remove("d-none");
+  sub.textContent = "$" + subtotal.toFixed(2);
+  total.textContent = "$" + subtotal.toFixed(2);
+
+  // Save full cart for payment page
+  localStorage.setItem("pendingOrder", JSON.stringify({
+    items: cart,
+    subtotal: subtotal,
+    total: subtotal,
+    createdAt: new Date().toISOString()
+  }));
+}
+
+function changeQty(i,val){
+  cart[i].quantity += val;
+  if(cart[i].quantity < 1) cart[i].quantity = 1;
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Item removed from cart");
+  renderCart();
+}
+
+function goToPayment(){
+  if(!cart.length){
+    alert("Cart is empty");
+    return;
+  }
+  window.location.href = "payment.html";
+}
+
+// Initialize cart
+renderCart();
+</script>
+
+</body>
+</html>

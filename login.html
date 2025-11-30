@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bliss Bakery - Login/Sign Up</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<style>
+    body {
+        background: #f79696;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        padding: 20px 0;
+    }
+
+    .login-container {
+        background: #ffffff;
+        border-radius: 30px;
+        padding: 40px 50px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        margin: 20px auto;
+    }
+
+    .logo-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .logo-container img {
+        width: 100px; 
+        height: 100px;
+        object-fit: contain;
+    }
+
+    .main-title {
+        text-align: center;
+        color: #d46a7c;
+        font-size: 32px;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        color: #d46a7c;
+        font-size: 24px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .form-label {
+        color: #555;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    .btn-custom {
+        width: 100%;
+        padding: 14px;
+        background-color: #ff9966;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .divider {
+        text-align: center;
+        margin: 30px 0;
+        color: #ff9966;
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+
+    .divider hr {
+        flex-grow: 1;
+        border: none;
+        border-top: 1px solid #f8bbd0;
+        margin: 0 10px;
+    }
+
+    .password-input-group {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #999;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="login-container">
+        <div class="logo-container">
+            <img src="https://i.pinimg.com/1200x/b0/dd/2b/b0dd2b068cc470a9c5c559ebe514e229.jpg" alt="Sweet Bliss Bakery Logo">
+        </div>
+
+        <h1 class="main-title">Sweet Bliss</h1>
+
+        <!-- LOGIN -->
+        <div class="login-section">
+            <h2 class="section-title">Login</h2>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3 password-input-group">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" minlength="4" required>
+                    <i class="bi bi-eye password-toggle" id="toggleLoginPassword"></i>
+                </div>
+
+                <button type="submit" class="btn btn-custom">Login</button>
+            </form>
+        </div>
+
+        <div class="divider"><hr> OR <hr></div>
+
+        <!-- SIGNUP -->
+        <div class="create-account-section">
+            <h2 class="section-title">Create Account</h2>
+            <form id="signupForm">
+                <div class="mb-3">
+                    <label for="signupEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="signupEmail" placeholder="Choose an email" required>
+                </div>
+
+                <div class="mb-3 password-input-group">
+                    <label for="signupPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="signupPassword" placeholder="Minimum 4 characters" minlength="4" required>
+                    <i class="bi bi-eye password-toggle" id="toggleSignupPassword"></i>
+                </div>
+
+                <button type="submit" class="btn btn-custom">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- FIXED JAVASCRIPT -->
+<script>
+
+// PASSWORD VISIBILITY TOGGLE
+document.getElementById("toggleLoginPassword").addEventListener("click", () => {
+    let input = document.getElementById("loginPassword");
+    input.type = input.type === "password" ? "text" : "password";
+});
+
+document.getElementById("toggleSignupPassword").addEventListener("click", () => {
+    let input = document.getElementById("signupPassword");
+    input.type = input.type === "password" ? "text" : "password";
+});
+
+// LOGIN FORM SUBMIT
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();  
+    alert("Login Successful!");
+    window.location.href = "home.html";  
+});
+
+// SIGNUP FORM SUBMIT
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Signup Successful!");
+    window.location.href = "home.html";  
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Categories - Sweet Bliss</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: #ffe0e0;
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        background: linear-gradient(to right, #f79696, #f79696);
+        padding: 30px 20px;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-area img {
+        width: 45px;
+        height: 45px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .brand {
+        color: white;
+        font-weight: bold;
+        font-size: 22px;
+        line-height: 20px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: white;
+        margin-left: 15px;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active-nav {
+        text-decoration: underline;
+    }
+
+    h1 {
+        text-align: center;
+        color: #d46a7c;
+        margin-top: 20px;
+        font-size: 34px;
+    }
+
+    footer.main-footer {
+        text-align: center;
+        padding: 30px;
+        font-size: 14px;
+        background: #f79696;
+        color: white;
+    }
+
+    .card img {
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .card-title {
+        color: #d46a7c;
+        font-weight: bold;
+    }
+
+    .card-text {
+        font-size: 13px;
+        color: #6a4f4f;
+    }
+
+    .items-text {
+        color: #d46a7c;
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="logo-area">
+            <img src="https://i.pinimg.com/1200x/b0/dd/2b/b0dd2b068cc470a9c5c559ebe514e229.jpg" alt="Logo">
+            <div class="brand">Sweet Bliss</div>
+        </div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="categories.html" class="active-nav">Categories</a>
+            <a href="topsellers.html">Top Sellers</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </div>
+</header>
+
+<h1><b>Browse Categories</b></h1>
+
+<!-- GRID -->
+<div class="container my-4">
+    <div class="row g-4">
+        <!-- Custom Cakes -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/fa/20/38/fa20383aaacc2f604331f35cec60dbfe.jpg" class="card-img-top" alt="Custom cakes">
+                    <div class="card-body">
+                        <h5 class="card-title">Custom Cakes</h5>
+                        <p class="card-text">Beautiful handcrafted cakes for every celebration.</p>
+                        <p class="items-text">6 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Cupcakes -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/6d/d3/f4/6dd3f426534070096400f54cd7a8f731.jpg" class="card-img-top" alt="Cupcakes">
+                    <div class="card-body">
+                        <h5 class="card-title">Cupcakes</h5>
+                        <p class="card-text">Delicious cupcakes in delightful flavors.</p>
+                        <p class="items-text">8 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Macarons -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/83/bf/5f/83bf5fc5f2470e8603d4fcff2517d0fe.jpg" class="card-img-top" alt="Macarons">
+                    <div class="card-body">
+                        <h5 class="card-title">Macarons</h5>
+                        <p class="card-text">Fresh macarons in rainbow colors.</p>
+                        <p class="items-text">5 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Birthday Cakes -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/e9/16/06/e91606e6809805d2e1f95b7fb09d07f5.jpg" class="card-img-top" alt="Birthday Cakes">
+                    <div class="card-body">
+                        <h5 class="card-title">Birthday Cakes</h5>
+                        <p class="card-text">Make every birthday extra special.</p>
+                        <p class="items-text">11 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Chocolate Delights -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/52/fc/4a/52fc4a7e56553e46273737f4122baf8c.jpg" class="card-img-top" alt="Chocolate Delights">
+                    <div class="card-body">
+                        <h5 class="card-title">Chocolate Delights</h5>
+                        <p class="card-text">Rich chocolate cakes & desserts.</p>
+                        <p class="items-text">4 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Cookies & Treats -->
+        <div class="col-md-4">
+            <a href="topsellers.html" style="text-decoration:none; color:inherit;">
+                <div class="card h-100">
+                    <img src="https://i.pinimg.com/1200x/e1/9d/75/e19d753352c7a88cff365da2acbfa796.jpg" class="card-img-top" alt="Cookies & Treats">
+                    <div class="card-body">
+                        <h5 class="card-title">Cookies & Treats</h5>
+                        <p class="card-text">Freshly baked cookies & sweet treats.</p>
+                        <p class="items-text">18 items available</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="main-footer">
+    Email: contact@sweetbliss.com | Phone: +123 456 789 | Address: Sweet Street, Dessert City <br>
+    Follow us on social media
+</footer>
+
+</body>
+</html>
